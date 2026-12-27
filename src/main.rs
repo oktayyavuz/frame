@@ -25,7 +25,10 @@ fn main() -> ExitCode {
         Some("-h" | "--yardim" | "--help") => { println!("Frame: resim görüntüleyici\n\n  frame <resim ya da klasör>\n  frame --surum"); return ExitCode::SUCCESS }
         _ => {}
     }
+    // Dosya seçme penceresi masaüstünün kendisinden (portal) gelsin. Başlatılan programlara geçmesin diye hemen silinir.
+    unsafe { std::env::set_var("QT_QPA_PLATFORMTHEME", "xdgdesktopportal"); }
     let mut app = QGuiApplication::new();
+    unsafe { std::env::remove_var("QT_QPA_PLATFORMTHEME"); }
     QGuiApplication::set_desktop_file_name(&QString::from(KIMLIK));
     if let Some(a) = app.as_mut() { a.set_application_name(&QString::from("Frame")); }
     let mut m = QQmlApplicationEngine::new();
